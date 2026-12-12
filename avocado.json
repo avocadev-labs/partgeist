@@ -23,11 +23,5 @@
       "path": "Partgeist.app",
       "destination": "/Applications"
     }
-  ],
-  "build": {
-    "command": "(cd apps/desktop && pnpm install --frozen-lockfile --silent && pnpm tauri build --bundles app)",
-    "products": [
-      "target/release/bundle/macos/Partgeist.app"
-    ]
-  }
+  ]
 }
