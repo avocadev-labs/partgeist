@@ -49,7 +49,8 @@ Released only through Avocado Sync: from a release Mac, `avosync release <repo-d
 (or the toolbox's automatic publish after a merge to `main`). It runs `avocado.json` → `build`
 (`scripts/avocado-build.sh`, which builds `target/release/bundle/macos/Partgeist.app`), signs the
 manifest and publishes the GitHub release; every Mac installs and updates it from the toolbox.
-Bump `version` in `Cargo.toml` and `apps/desktop/src-tauri/tauri.conf.json` to the release version
+Bump `version` in `Cargo.toml`, `apps/desktop/src-tauri/tauri.conf.json` and
+`apps/desktop/package.json` to the release version
 first. Don't push `v*` tags by hand and don't add a Tauri updater: Avocado Sync owns updates.
 Local gate (replaces CI): `scripts/check.sh`.
 
