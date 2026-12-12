@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/avocadev-labs/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "partgeist",
+  "name": "Partgeist",
+  "type": "application",
+  "summary": "Claude-powered catalogue for electronic and music parts.",
+  "bundleIdentifier": "com.partgeist.desktop",
+  "repository": "avocadev-labs/partgeist",
+  "icon": "apps/desktop/src-tauri/icons/icon.png",
+  "platforms": [
+    "macOS"
+  ],
+  "minimumMacOS": "12.0",
+  "architectures": [
+    "arm64"
+  ],
+  "tags": [
+    "UTILITIES"
+  ],
+  "components": [
+    {
+      "kind": "app",
+      "path": "Partgeist.app",
+      "destination": "/Applications"
+    }
+  ],
+  "build": {
+    "command": "(cd apps/desktop && pnpm install --frozen-lockfile --silent && pnpm tauri build --bundles app)",
+    "products": [
+      "target/release/bundle/macos/Partgeist.app"
+    ]
+  }
+}
