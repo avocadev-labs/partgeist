@@ -40,7 +40,7 @@ args! {
     StartAnalysis { photo_paths: Vec<String> }
     Reidentify { job_id: String, note: String }
     Resolve { job_id: String, decision: AnalysisDecision }
-    CategoryPath { path: Vec<String> }
+    CategoryPath { path: Vec<String>, path_he: Vec<String> }
     NewBuild { name: String, description: String }
     UpdateBuild { id: String, name: String, description: String }
     SetBuildItem { build_id: String, item_id: String, quantity: i64 }
@@ -181,8 +181,8 @@ pub fn call(core: &Partgeist, name: &str, args: Value) -> ApiResult<Value> {
             json(core.ask_catalogue(&question))
         }
         "category_for_path" => {
-            let CategoryPath { path } = parse(args)?;
-            json(core.category_for_path(&path))
+            let CategoryPath { path, path_he } = parse(args)?;
+            json(core.category_for_path(&path, &path_he))
         }
         // --- builds --------------------------------------------------------------------
         "list_builds" => json(core.builds()),
