@@ -19,6 +19,8 @@ API. Plan and decisions: `docs/PLAN.md`, `docs/DECISIONS.md`.
 ## Commands (quiet variants)
 
 ```sh
+scripts/check.sh                                              # local gate (no CI): check its exit status
+avosync release . --version X.Y.Z                             # release, only through Avocado Sync (bump Cargo.toml + tauri.conf.json first)
 cargo clippy --workspace --all-targets -- -D warnings 2>&1 | grep -E '^(error|warning)' -A6
 cargo test --workspace 2>&1 | grep -E '^(test result|.*FAILED|error)'
 cargo fmt --all -- --check
@@ -62,7 +64,9 @@ curl -s localhost:7433/api/call/list_categories -X POST                     # po
   of its own: expose it with `tailscale serve --bg 7433`, never by port-forwarding. Adding a
   Tauri command means adding its arm in `crates/server/src/dispatch.rs` too.
 - `crates/server` embeds `apps/desktop/dist` at compile time: run `pnpm -C apps/desktop build`
-  once before `cargo build` on a fresh clone (CI writes a placeholder).
+  once before `cargo build` on a fresh clone (`scripts/check.sh` does this).
+- **Releases** go only through Avocado Sync (`avocado.json` → `build` runs `scripts/avocado-build.sh`).
+  No GitHub workflows publish releases; never push `v*` tags by hand.
 - Dev note: quit the installed app before running CLI jobs against its data dir; both workers
   poll the same `jobs` table and the app (possibly an older build) may claim the job first.
 - Dev note: `claude` refuses to start inside another Claude Code session; the runner strips

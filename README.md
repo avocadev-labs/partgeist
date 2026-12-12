@@ -45,9 +45,13 @@ worker re-attaches to live processes and ingests anything that finished while th
 
 ## Releases
 
-Push a tag like `v0.1.0` and the Release workflow builds `Partgeist.app` and attaches a zip to a
-GitHub release. The bundle is unsigned: macOS will ask you to right-click → Open the first time.
-Signing and the auto-updater need an Apple Developer certificate (`APPLE_CERTIFICATE`,
-`APPLE_SIGNING_IDENTITY` secrets + `tauri-plugin-updater`), not set up yet.
+Released only through Avocado Sync: from a release Mac, `avosync release <repo-dir> --version X.Y.Z`
+(or the toolbox's automatic publish after a merge to `main`). It runs `avocado.json` → `build`
+(`scripts/avocado-build.sh`, which builds `target/release/bundle/macos/Partgeist.app`), signs the
+manifest and publishes the GitHub release; every Mac installs and updates it from the toolbox.
+Bump `version` in `Cargo.toml`, `apps/desktop/src-tauri/tauri.conf.json` and
+`apps/desktop/package.json` to the release version
+first. Don't push `v*` tags by hand and don't add a Tauri updater: Avocado Sync owns updates.
+Local gate (replaces CI): `scripts/check.sh`.
 
 See `docs/PLAN.md` for scope and architecture and `CLAUDE.md` for contributor rules.

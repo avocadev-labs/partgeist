@@ -2,6 +2,15 @@
 
 Short log of choices that are not obvious from the code. Newest first.
 
+## 2026-12-12 — Releases go through Avocado Sync; no GitHub Actions
+Like our other apps, Partgeist is released with `avosync release` from a release Mac, which runs
+`scripts/avocado-build.sh` and signs the manifest; every Mac installs it from the toolbox. The
+tag-triggered `release.yml` was removed (avosync's `v*` tags would have fired it) and so was the
+macOS-runner `ci.yml`: `scripts/check.sh` is the local gate. The build script loads nvm because
+avosync builds in a login shell that never reads `~/.zshrc`. No Tauri updater: the toolbox updates.
+A manual `avosync release --version X.Y.Z` refuses a bundle whose version differs, so the three
+version fields are bumped by hand first; automatic publishes stamp the bundle themselves.
+
 ## 2026-11-13 — Categories carry a Hebrew name; a language switch translates every item
 New categories Claude proposed showed in English because the Hebrew labels were a fixed list
 in the UI. Claude now returns `category_path_he` with every identification (a few tokens) and
