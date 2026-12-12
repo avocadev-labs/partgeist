@@ -23,5 +23,11 @@
       "path": "Partgeist.app",
       "destination": "/Applications"
     }
-  ]
+  ],
+  "build": {
+    "command": "./scripts/avocado-build.sh",
+    "products": [
+      "target/release/bundle/macos/Partgeist.app"
+    ]
+  }
 }
